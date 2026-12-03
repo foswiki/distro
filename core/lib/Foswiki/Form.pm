@@ -220,7 +220,7 @@ sub fieldTitle2FieldName {
         $text =~ s/[^A-Za-z0-9_\.]//g;
     }
     else {
-        $text =~ s/[^\w\.]//g;
+        $text =~ s/[^\w\.\/]//g;
     }
     return $text;
 }
