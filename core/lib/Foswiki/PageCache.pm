@@ -266,7 +266,7 @@ sub cachePage {
     }
 
     my $headers   = $session->{response}->headers();
-    my $status    = $headers->{Status} || 200;
+    my $status    = $session->{response}->status || $headers->{Status} || 200;
     my $variation = {
         contenttype  => $contentType,
         lastmodified => $lastModified,
@@ -445,7 +445,7 @@ sub isCacheable {
     # don't cache 401 Not authorized responses
     if ($isCacheable) {
         my $headers = $session->{response}->headers();
-        my $status  = $headers->{Status};
+        my $status  = $session->{response}->status || $headers->{Status};
         $isCacheable = 0 if $status && $status eq 401;
     }
 
