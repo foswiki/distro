@@ -1,3 +1,4 @@
-CGI,>=0,cpan,May be required
-Error,>=0,cpan,May be required
-LWP,>=0,cpan,May be required
+CGI,>=0,cpan,required
+Error,>=0,cpan,required
+LWP,>=0,cpan,required
+Perl::Tidy,>=0,cpan,required
