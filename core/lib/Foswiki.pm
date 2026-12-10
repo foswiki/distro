@@ -45,11 +45,11 @@ with CGI accelerators such as mod_perl.
 use strict;
 use warnings;
 use Assert;
-use Cwd qw( abs_path );
-use Error qw( :try );
-use Monitor                  ();
-use CGI                      ();  # Always required to get html generation tags;
-use Digest::MD5              ();  # For passthru and validation
+use Cwd         qw( abs_path );
+use Error       qw( :try );
+use Monitor     ();
+use CGI         ();               # Always required to get html generation tags;
+use Digest::MD5 ();               # For passthru and validation
 use Foswiki::Configure::Load ();
 
 use 5.006;                        # First version to accept v-numbers.
@@ -277,7 +277,7 @@ BEGIN {
         PARENTTOPIC          => undef,
         PENDINGREGISTRATIONS => undef,
         PERLDEPENDENCYREPORT => undef,
-        NOP =>
+        NOP                  =>
 
           # Remove NOP tag in template topics but show content.
           # Used in template _topics_ (not templates, per se, but
@@ -299,7 +299,7 @@ BEGIN {
             return $s;
         },
         RELATIVETOPICPATH => undef,
-        REMOTE_ADDR =>
+        REMOTE_ADDR       =>
 
           # DEPRECATED, now implemented using %ENV%
           #move to compatibility plugin in Foswiki 2.0
@@ -324,7 +324,7 @@ BEGIN {
         SCRIPTURL     => undef,
         SCRIPTURLPATH => undef,
         SEARCH        => undef,
-        SEP =>
+        SEP           =>
 
           # Shortcut to %TMPL:P{"sep"}%
           sub { $_[0]->templates->expandTemplate('sep') },
@@ -809,7 +809,7 @@ sub writeCompletePage {
             require Foswiki::Templates;
             if (   !Foswiki::Templates->TRACE
                 && $contentType =~ m#text/html#
-                && $text =~ m#</html>(.*?\S.*)$#s )
+                && $text        =~ m#</html>(.*?\S.*)$#s )
             {
                 ASSERT( 0, <<BOGUS );
 Junk after </html>: $1. Templates may be bogus
@@ -1145,7 +1145,7 @@ sub _isRedirectSafe {
     my $redirect = shift;
 
     return 1 if ( $Foswiki::cfg{AllowRedirectUrl} );
-    return 1 if $redirect =~ m#^/#;    # relative URL - OK
+    return 1 if $redirect =~ m#^/#;                    # relative URL - OK
 
     #TODO: this should really use URI
     # Compare protocol, host name and port number
@@ -1465,7 +1465,7 @@ when a nested web name is passed to it.
 # Note: must work on tainted names.
 sub isValidWebName {
     my $name = shift || '';
-    my $sys = shift;
+    my $sys  = shift;
     return 1 if ( $sys && $name =~ m/^$regex{defaultWebNameRegex}$/ );
     return ( $name =~ m/^$regex{webNameRegex}$/ );
 }
@@ -2462,9 +2462,9 @@ sub logEvent {
     $this->logger->log(
         {
             level    => 'info',
-            action   => $action || '',
+            action   => $action   || '',
             webTopic => $webTopic || '',
-            extra    => $extra || '',
+            extra    => $extra    || '',
             user     => $user,
         }
     );
@@ -2782,13 +2782,11 @@ Generate a character string of length $length.  If a $fromString is supplied,
 use the characters in that string as the set of characters available for
 the random string.
 
-This routine attempts to use a Cryptographically Secure Pseudo-Random Number Generator (CSPRNG)
+This routine attempts to use a Cryptographically Secure Pseudo-Random Number Generator.
 If it is not availble, it falls back to the old Foswiki/TWiki algorithm, based upon the
 perl rand() function.
 
 =cut
-
-my $CSPRNG;
 
 sub generateRandomChars {
 
@@ -2800,34 +2798,24 @@ sub generateRandomChars {
     $universe ||=
 '_./0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz!@#%{}[]|';
 
-    unless ( defined $CSPRNG ) {
-        $CSPRNG = 0;
-        eval 'use Bytes::Random::Secure';
-        unless ($@) {
-            $CSPRNG = Bytes::Random::Secure->new(
-                NonBlocking => 1,     # Use non-blocking source of randomness
-                Bits        => 256    # This is the default entropy
-            );
-        }
-    }
+    my $random;
 
-    if ($CSPRNG) {
+    eval 'use Crypt::PRNG';
+    if ($@) {
 
-        # Use Secure::Random::Bytes
-        return $CSPRNG->string_from( $universe, $length, '' );
-
-    }
-    else {
         # This is the original Foswiki / TWiki Salt algorithm.
         # It mixes in the Login which is no longer recommended.
         my @chars = split( //, $universe );
-        my $random;
 
         foreach ( 1 .. $length ) {
             $random .= $chars[ rand @chars ];
         }
-        return $random;
     }
+    else {
+        $random = Crypt::PRNG::random_string_from( $universe, $length );
+    }
+
+    return $random;
 }
 
 =begin TML
@@ -3185,7 +3173,7 @@ sub putBackBlocks {
         unless ( exists $map->{$placeholder} ) {
             $ntext .= substr( $otext, $pos, $epos - $pos + 4 );
             $otext = substr( $otext, $epos + 4 );
-            $pos = 0;
+            $pos   = 0;
             next;
         }
 
@@ -3255,8 +3243,8 @@ sub _processMacros {
     my @queue = split( /(%)/, $text );
     my @stack;
     my $stackTop = '';    # the top stack entry. Done this way instead of
-         # referring to the top of the stack for efficiency. This var
-         # should be considered to be $stack[$#stack]
+        # referring to the top of the stack for efficiency. This var
+        # should be considered to be $stack[$#stack]
 
     while ( scalar(@queue) ) {
 

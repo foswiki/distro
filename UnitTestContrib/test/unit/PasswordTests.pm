@@ -24,13 +24,13 @@ sub set_up {
 
     $this->{users1} = {
         alligator => { pass => 'hissss', emails => 'ally@masai.mara' },
-        bat => { pass => 'ultrasonic squeal', emails => 'bat@belfry' },
-        budgie  => { pass => 'tweet',    emails => 'budgie@flock;budge@oz' },
-        lion    => { pass => 'roar',     emails => 'lion@pride' },
-        dodo    => { pass => '3zmVlgI9', emails => 'dodo@extinct' },
-        tortise => { pass => 'slowone',  emails => 'turtle@soup' },
-        mole    => { pass => '',         emails => 'mole@hill' },
-        'áśčśě' => { pass => 'áśčÁŠŤśěž', emails => 'antz@hill' }
+        bat       => { pass => 'ultrasonic squeal', emails => 'bat@belfry' },
+        budgie    => { pass => 'tweet',     emails => 'budgie@flock;budge@oz' },
+        lion      => { pass => 'roar',      emails => 'lion@pride' },
+        dodo      => { pass => '3zmVlgI9',  emails => 'dodo@extinct' },
+        tortise   => { pass => 'slowone',   emails => 'turtle@soup' },
+        mole      => { pass => '',          emails => 'mole@hill' },
+        'áśčśě'   => { pass => 'áśčÁŠŤśěž', emails => 'antz@hill' }
     };
     $this->{users2} = {
         alligator =>
@@ -272,6 +272,22 @@ sub skip {
             }
         },
     );
+}
+
+sub test_generateRandomChars {
+    my $this = shift;
+
+    my $str = Foswiki::generateRandomChars(10);
+    $this->assert( length($str) == 10 );
+
+    $str = Foswiki::generateRandomChars(100);
+    $this->assert( length($str) == 100 );
+
+    $str = Foswiki::generateRandomChars( 10, "a" );
+    $this->assert( $str eq 'a' x 10 );
+
+    $str = Foswiki::generateRandomChars( 10, "abc" );
+    $this->assert( $str =~ /^[abc]{10}$/ );
 }
 
 sub test_random_Pass {
@@ -550,7 +566,7 @@ DONE
     # Check and change passwords again, with a modified realm
     # And use new value for Encoding
     $Foswiki::cfg{Htpasswd}{Encoding} = 'htdigest-md5';
-    $Foswiki::cfg{AuthRealm} = 'Another New Realm';
+    $Foswiki::cfg{AuthRealm}          = 'Another New Realm';
     $impl = Foswiki::Users::HtPasswdUser->new( $this->{session} );
 
     foreach my $user (@users) {
@@ -825,7 +841,8 @@ sub test_htpasswd_htdigest_preserves_email {
     my @algos =
       ( 'apache-md5', 'htdigest-md5', 'crypt', 'sha1', 'crypt-md5', 'md5' );
 
-    push @algos, 'bcrypt'
+    push @algos,
+      'bcrypt'
       if (
         $this->check_conditions_met(
             ( with_dep => 'Crypt::Eksblowfish::Bcrypt' )
