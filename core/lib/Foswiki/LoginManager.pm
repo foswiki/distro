@@ -64,7 +64,7 @@ our $M3 = chr(7);
 
 # Some session keys are secret (not to be given to the browser) and
 # others read only (not to be changed from the browser)
-our %secretSK = ( STRIKEONESECRET => 1, VALID_ACTIONS => 1 );
+our %secretSK   = ( STRIKEONESECRET => 1, VALID_ACTIONS => 1 );
 our %readOnlySK = (
     %secretSK,
     AUTHUSER                 => 1,    # The authorized user.
@@ -488,6 +488,15 @@ sub _getTokenCredentials {
         $session->{context}{sessionRequired} = 1;
 
         my $authtoken = $session->{request}->param('authtoken');
+        if ( $authtoken =~ /^([0-9a-f]+)$/i ) {
+            $authtoken = $1;
+        }
+        else {
+            $Foswiki::system_message =
+"<div class='foswikiHelp'> %X% Invalid Token. Login not processed. </div>";
+            return;
+        }
+
         $session->{request}->delete("authtoken");
 
         my $tokenfile = "$Foswiki::cfg{WorkingDir}/tmp/tokenauth_$authtoken";
@@ -658,7 +667,7 @@ sub _getURICredentials {
         && $session->{request}->param('username') )
     {
         $login = $session->{request}->param('username');
-        $pass = $session->{request}->param('password') || '';
+        $pass  = $session->{request}->param('password') || '';
         $session->{request}->delete( 'username', 'password' );
 
         # CLI defaults to Admin User,  but if a
@@ -909,8 +918,8 @@ run from a session or from a cron job.
 sub expireDeadSessions {
     return unless $Foswiki::cfg{WorkingDir};
 
-    my $time = time() || 0;
-    my $exp = $Foswiki::cfg{Sessions}{ExpireAfter} || 36000;    # 10 hours
+    my $time = time()                               || 0;
+    my $exp  = $Foswiki::cfg{Sessions}{ExpireAfter} || 36000;    # 10 hours
     $exp = -$exp if $exp < 0;
 
     opendir( D, "$Foswiki::cfg{WorkingDir}/tmp" ) || return;
@@ -1311,7 +1320,7 @@ sub _addSessionCookieToResponse {
     my $cookie = CGI::Cookie->new(
         -name     => $Foswiki::LoginManager::Session::NAME,
         -value    => $this->{_cgisession}->id(),
-        -path     => $Foswiki::cfg{Sessions}{CookiePath} || '/',
+        -path     => $Foswiki::cfg{Sessions}{CookiePath}  || '/',
         -domain   => $Foswiki::cfg{Sessions}{CookieRealm} || '',
         -httponly => 1,
         -secure   => $this->{session}->{request}->secure,
@@ -1346,7 +1355,7 @@ sub _delSessionCookieFromResponse {
     my $cookie = CGI::Cookie->new(
         -name     => $Foswiki::LoginManager::Session::NAME,
         -value    => '',
-        -path     => $Foswiki::cfg{Sessions}{CookiePath} || '/',
+        -path     => $Foswiki::cfg{Sessions}{CookiePath}  || '/',
         -domain   => $Foswiki::cfg{Sessions}{CookieRealm} || '',
         -httponly => 1,
         -secure   => $this->{session}->{request}->secure,

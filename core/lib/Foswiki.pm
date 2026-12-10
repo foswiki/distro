@@ -2776,7 +2776,7 @@ sub expandMacrosOnTopicCreation {
 
 =begin TML
 
----++ objectMethod generateRandomChars( $length [, $fromString] )
+---++ ObjectMethod generateRandomChars( $length [, $fromString] )
 
 Generate a character string of length $length.  If a $fromString is supplied,
 use the characters in that string as the set of characters available for
@@ -3757,7 +3757,7 @@ sub topicExists {
 
 =begin TML
 
----+++ ObjectMethod getWorkArea( $key ) -> $directorypath
+---++ ObjectMethod getWorkArea( $key ) -> $directorypath
 
 Gets a private directory uniquely identified by $key. The directory is
 intended as a work area for plugins etc. The directory will exist.
