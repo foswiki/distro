@@ -1,6 +1,6 @@
 /**
  * jQuery-foswiki: javascript base for foswiki
- * Version: 3.11
+ * Version: 3.20
  */
 
 /*global XMLHttpRequest:false, StrikeOne:false */
@@ -105,6 +105,22 @@
       .replace(foswiki._lowerUpper, "$1"+sep+"$2")
       .replace(foswiki._numberUpper, "$1"+sep+"$2")
       .replace(foswiki._upperLower, "$1"+sep+"$2");
+  };
+
+  /**
+   * returns true if value is true-ish
+   */
+  foswiki.isTrue = function(val) {
+
+    if (typeof val === 'boolean') {
+      return val;
+    }
+
+    if (typeof val === 'string') {
+      val = val.trim().replace(/^(off|no|false)$/i, "");
+    }
+
+    return val ? true : false;
   };
 
   /**
