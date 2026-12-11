@@ -43,7 +43,7 @@ $Foswiki::cfg{JQueryPlugin}{NoConflict} = 0;
 # a newer jQuery library. 
 $Foswiki::cfg{JQueryPlugin}{DefaultPlugins} = '';
 
-# **SELECT jquery-2.2.4, jquery-3.7.1, jquery-4.0.0 LABEL="jQuery Version"**
+# **SELECT jquery-2.2.4, jquery-3.8.0, jquery-4.1.0 LABEL="jQuery Version"**
 # Note that jquery-3 and jquery-4 are still considered experimental on Foswiki. You will most probably encounter problems with other modules.
 $Foswiki::cfg{JQueryPlugin}{JQueryVersion} = 'jquery-2.2.4';
 

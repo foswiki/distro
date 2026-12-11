@@ -1,4 +1,4 @@
-%META:TOPICINFO{author="ProjectContributor" comment="" date="1770310125" format="1.1" version="1"}%
+%META:TOPICINFO{author="ProjectContributor" comment="" date="1797011695" format="1.1" version="1"}%
 ---+!! %TOPIC%
 %FORMFIELD{"Description"}%
 
@@ -119,6 +119,7 @@ required for Foswiki 1.1 or later.
 
 ---++ Change History
 %TABLE{columnwidths="7em" tablewidth="100%"}%
+|  11 Dec 2026: | updated to jquery-3.8.0 and jquery-4.1.0 |
 |  03 Jul 2026: | upgraded jsview, jsrender and scrollto modules to latest upstream version |
 |  05 Feb 2026: | added jquery-4.0.0; removed jquery-ui themes |
 |  12 Jan 2026: | ignore duplicates in textboxlist |
