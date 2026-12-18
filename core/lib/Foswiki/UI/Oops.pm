@@ -70,7 +70,7 @@ sub oops {
 
     my $status = $session->{response}->status // '';
     Foswiki::UI::checkAccess( $session, 'VIEW', $topicObject )
-      unless $status eq 403;
+      unless $status =~ /^40[34]\b/;
 
     my $tmplName;
     my $def;
