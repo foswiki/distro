@@ -197,8 +197,22 @@ sub _renameTopicOrAttachment {
 
         # Validate the new attachment name, if one was provided
         if ($newAttachment) {
-            $newAttachment = Foswiki::Sandbox::untaint( $newAttachment,
-                \&Foswiki::Sandbox::validateAttachmentName );
+            my $origName;
+            ( $newAttachment, $origName ) =
+              Foswiki::Sandbox::sanitizeAttachmentName($newAttachment);
+
+            if ( $origName ne $newAttachment ) {
+                throw Foswiki::OopsException(
+                    'attention',
+                    def    => 'move_err',
+                    web    => $oldWeb,
+                    topic  => $oldTopic,
+                    params => [
+                        $newWeb, $newTopic, $newAttachment,
+                        $session->i18n->maketext('Invalid attachment name.')
+                    ]
+                );
+            }
         }
 
         if ( $newWeb && $newTopic && $newAttachment ) {
