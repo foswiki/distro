@@ -12,7 +12,7 @@ use vars qw(
   $web $topic $user $installWeb $debug $skipInclude $doneInit
 );
 
-our $VERSION           = '1.25';
+our $VERSION           = '1.26';
 our $RELEASE           = '%$RELEASE%';
 our $NO_PREFS_IN_TOPIC = 1;
 our $SHORTDESCRIPTION =
@@ -103,7 +103,7 @@ sub commonTagsHandler {
 __END__
 Foswiki - The Free and Open Source Wiki, http://foswiki.org/
 
-Copyright (C) 2008-2017 Foswiki Contributors. Foswiki Contributors
+Copyright (C) 2008-2026 Foswiki Contributors. Foswiki Contributors
 are listed in the AUTHORS file in the root of this distribution.
 NOTE: Please extend that file, not this notice.
 

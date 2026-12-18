@@ -1,4 +1,4 @@
-%META:TOPICINFO{author="ProjectContributor" date="1751545667" format="1.1" version="1"}%
+%META:TOPICINFO{author="ProjectContributor" date="1797614569" format="1.1" version="1"}%
 %META:TOPICPARENT{name="Plugins"}%
 ---+!! Foswiki Spreadsheet Plugin
 %FORMFIELD{"Description"}%
@@ -1003,6 +1003,7 @@ Note that the =DONTSPACE= global preference overrides the =SPREADSHEETPLUGIN_DON
 
 ---++ Change History
 %TABLE{columnwidths="7em" tablewidth="100%"}%
+|  18 Dec 2026: (1.26) | Foswikitask:Item13658: fixed HEXENCODE and HEXDECODE converting unicode strings |
 |  17 May 2023: (1.25) | Foswikitask:Item15192: fixed EVAL feature exposes infromation about paths and files on the server |
 |  19 Jul 2018: (1.24) | Foswikitask:Item14741: EVAL(0) should return 0 not the empty string |
 |  20 Jan 2017: (1.23) | Released with Foswiki 2.1.3<br />\
@@ -1086,7 +1087,7 @@ Note that the =DONTSPACE= global preference overrides the =SPREADSHEETPLUGIN_DON
 
 %META:FORM{name="PackageForm"}%
 %META:FIELD{name="Author" title="Author" value="ProjectContributor"}%
-%META:FIELD{name="Copyright" title="Copyright" value="&copy; 2001-2015 Peter Thoeny, TWiki.org, &copy; 2008-2015 TWiki:TWiki.TWikiContributor, &copy; 2015 Wave Systems Corp. &copy; 2008-2015 Foswiki Contributors "}%
+%META:FIELD{name="Copyright" title="Copyright" value="&copy; 2001-2015 Peter Thoeny, TWiki.org, &copy; 2008-2015 TWiki:TWiki.TWikiContributor, &copy; 2015 Wave Systems Corp. &copy; 2008-2026 Foswiki Contributors "}%
 %META:FIELD{name="Description" title="Description" value="%25$SHORTDESCRIPTION%25"}%
 %META:FIELD{name="Home" title="Home" value="http://foswiki.org/Extensions/%$ROOTMODULE%"}%
 %META:FIELD{name="License" title="License" value="GPL ([[http://www.gnu.org/copyleft/gpl.html][GNU General Public License]])"}%
