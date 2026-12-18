@@ -10,6 +10,7 @@ package Foswiki::Plugins::SpreadSheetPlugin::Calc;
 
 use strict;
 use warnings;
+use Encode qw( encode_utf8 decode_utf8);
 use HTML::Entities;
 use Time::Local;
 use Time::Local qw( timegm_nocheck timelocal_nocheck );    # Necessary for DOY
@@ -284,7 +285,7 @@ my $Function = {
     # HASHREVERSE - Swap keys and values
     HEX2DEC          => \&_HEX2DEC,
     HEXDECODE        => \&_HEXDECODE,
-    HEXENCODE        => sub { uc( unpack( "H*", $_[0] ) ) },
+    HEXENCODE        => sub { uc( unpack( "H*", encode_utf8 $_[0] ) ) },
     IF               => \&_IF,
     INSERTSTRING     => \&_INSERTSTRING,
     INT              => sub {
@@ -714,7 +715,7 @@ sub _HEXDECODE {
     my $theAttr = shift;
     $theAttr =~ s/[^0-9A-Fa-f]//g;                     # only hex numbers
     $theAttr =~ s/.$// if ( length($theAttr) % 2 );    # must be set of two
-    return pack( "H*", $theAttr );
+    return decode_utf8 pack( "H*", $theAttr );
 }
 
 # =======================
@@ -1727,9 +1728,9 @@ sub _safeEvalPerl {
 
     $theText = '' unless defined $theText;
 
-    unless ( defined $safeCpt ) {
-        $safeCpt = Safe->new();
-        $safeCpt->deny(":subprocess");
+    unless (defined $safeCpt) {
+      $safeCpt = Safe->new();
+      $safeCpt->deny(":subprocess");
     }
 
     # Allow only simple math with operators - + * / % ( )
@@ -2264,7 +2265,7 @@ sub _workingDays {
 __END__
 Foswiki - The Free and Open Source Wiki, http://foswiki.org/
 
-Copyright (C) 2008-2015 Foswiki Contributors. Foswiki Contributors
+Copyright (C) 2008-2026 Foswiki Contributors. Foswiki Contributors
 are listed in the AUTHORS file in the root of this distribution.
 NOTE: Please extend that file, not this notice.
 
