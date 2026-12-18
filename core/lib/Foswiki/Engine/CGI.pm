@@ -151,6 +151,9 @@ sub preparePath {
     # invalid PATH_INFO is often a full path starting with '/cgi-bin/...'.
     my $pathInfo = $ENV{PATH_INFO} || '';
 
+    # Apache doesn't secure path info
+    $pathInfo =~ s/\n.*$//;
+
     if ( $pathInfo =~ m/['"]/g ) {
         $pathInfo = substr( $pathInfo, 0, ( ( pos $pathInfo ) - 1 ) );
     }
