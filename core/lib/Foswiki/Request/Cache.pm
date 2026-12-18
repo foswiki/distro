@@ -136,6 +136,10 @@ sub load {
             chomp($e);
             last if $e eq '=';
             my ( $fn, $val ) = split( '=', $e, 2 );
+            unless ($fn =~ /^(method|path_info|action)$/) {
+              print STDERR "WARNING: insecure call to request: $fn\n";
+              next;
+            }
             print STDERR "CACHE $uid< $fn($val)\n" if (TRACE_CACHE);
             $req->$fn($val);
         }
